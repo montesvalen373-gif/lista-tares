@@ -21,8 +21,6 @@ function actualizarResumen() {
     barraRelleno.style.width = `${porcentaje}%`;
 }
 
-actualizarResumen();
-
 btnAgregar.addEventListener("click", () => {
     const textoTarea = inputTarea.value.trim();
 

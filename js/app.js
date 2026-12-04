@@ -22,3 +22,41 @@ function actualizarResumen() {
 }
 
 actualizarResumen();
+
+btnAgregar.addEventListener("click", () => {
+    const textoTarea = inputTarea.value.trim();
+
+    if (textoTarea === "") {
+        mensajeError.textContent = "Debes escribir una tarea válida (no puede estar vacía).";
+        return;
+    }
+
+    mensajeError.textContent = "";
+
+    const item = document.createElement("li");
+    item.classList.add("item-tarea");
+
+    const texto = document.createElement("span");
+    texto.classList.add("texto-tarea");
+    texto.textContent = textoTarea;
+
+    const acciones = document.createElement("div");
+    acciones.classList.add("acciones-tarea");
+
+    const btnCompletar = document.createElement("button");
+    btnCompletar.type = "button";
+    btnCompletar.classList.add("btn-completar");
+    btnCompletar.textContent = "Completar";
+
+    const btnEliminar = document.createElement("button");
+    btnEliminar.type = "button";
+    btnEliminar.classList.add("btn-eliminar");
+    btnEliminar.textContent = "Eliminar";
+
+    acciones.append(btnCompletar, btnEliminar);
+    item.append(texto, acciones);
+    listaTareas.append(item);
+
+    inputTarea.value = "";
+    actualizarResumen();
+});

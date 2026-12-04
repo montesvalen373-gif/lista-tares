@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lista-tarea</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body> 
+    <main>
+        <div id="tarjeta">
+            <div id="inicio">
+                <h1>Lista de tareas</h1>
+            </div>
+
+            <p id="resumen">Total: 0 | completadas: 0 | Pendientes: 0</p>
+
+            <div id="barra-tareas">
+                <div id="progreso_relleno"></div>
+            </div>
+
+            <p id="porcentaje">0% completado</p>
+
+            <div id="agregar-tarea">
+                <input type="text" id="tarea" placeholder="Escribe una tarea...">
+                <button id="agregar">Agregar</button>
+            </div>
+
+            <p id="error_mensaje"></p>
+
+            <ul id="lista-tareas"></ul>
+        </div>
+    </main>
+</body>
+</html>

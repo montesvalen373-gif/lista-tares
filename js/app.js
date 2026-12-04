@@ -60,3 +60,20 @@ btnAgregar.addEventListener("click", () => {
     inputTarea.value = "";
     actualizarResumen();
 });
+
+listaTareas.addEventListener("click", (e) => {
+    const item = e.target.closest(".item-tarea");
+    if (!item) return;
+
+    if (e.target.classList.contains("btn-completar")) {
+        item.classList.add("completada");
+        e.target.disabled = true;
+        actualizarResumen();
+        return;
+    }
+
+    if (e.target.classList.contains("btn-eliminar")) {
+        item.remove();
+        actualizarResumen();
+    }
+});
